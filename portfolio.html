@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Israt Jahan - AI Research Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero .description {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-primary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Floating particles animation */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .section:nth-child(even) {
+            background: #f8f9ff;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+    display: grid;
+    place-items: center;
+}
+
+        .profile-pic {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto;
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+            border: 5px solid #fff;
+            position: relative;
+        }
+
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .research-interests {
+            background: #f0f4ff;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            border-left: 5px solid #667eea;
+        }
+
+        .research-interests h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .profile-pic {
+                width: 200px;
+                height: 200px;
+            }
+        }
+
+        /* Research Section */
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .research-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+
+        .research-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .research-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .research-meta {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .research-card ul {
+            margin: 1.5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .research-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-published {
+            background: #e8f5e8;
+            color: #2d5a2d;
+        }
+
+        .status-ongoing {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-header {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.5rem;
+        }
+
+        .project-body {
+            padding: 1.5rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tech-tag {
+            background: #f0f4ff;
+            color: #667eea;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .skill-category h3 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+
+        .skill-item {
+            background: #f0f4ff;
+            color: #667eea;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Education Section */
+        .education-timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .education-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #667eea;
+            transform: translateX(-50%);
+        }
+
+        .education-item {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .education-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            width: calc(50% - 30px);
+        }
+
+        .education-item:nth-child(odd) .education-content {
+            margin-left: auto;
+            margin-right: 30px;
+        }
+
+        .education-item:nth-child(even) .education-content {
+            margin-left: 30px;
+        }
+
+        .education-date {
+            position: absolute;
+            left: 50%;
+            top: 2rem;
+            transform: translateX(-50%);
+            background: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .contact-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .social-link {
+            display: inline-block;
+            padding: 1rem;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background: #764ba2;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .profile-pic {
+                width: 200px;
+                height: 200px;
+                font-size: 4rem;
+            }
+
+            .research-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .education-timeline::before {
+                left: 20px;
+            }
+
+            .education-content {
+                width: calc(100% - 50px);
+                margin-left: 50px !important;
+                margin-right: 0 !important;
+            }
+
+            .education-date {
+                left: 20px;
+                transform: translateX(-50%);
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="logo">Israt Jahan</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#research">Research</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="particles">
+            <div class="particle" style="left: 10%; animation-delay: 0s; width: 4px; height: 4px;"></div>
+            <div class="particle" style="left: 20%; animation-delay: 2s; width: 8px; height: 8px;"></div>
+            <div class="particle" style="left: 30%; animation-delay: 4s; width: 6px; height: 6px;"></div>
+            <div class="particle" style="left: 40%; animation-delay: 1s; width: 10px; height: 10px;"></div>
+            <div class="particle" style="left: 50%; animation-delay: 3s; width: 4px; height: 4px;"></div>
+            <div class="particle" style="left: 60%; animation-delay: 5s; width: 8px; height: 8px;"></div>
+            <div class="particle" style="left: 70%; animation-delay: 2.5s; width: 6px; height: 6px;"></div>
+            <div class="particle" style="left: 80%; animation-delay: 4.5s; width: 4px; height: 4px;"></div>
+            <div class="particle" style="left: 90%; animation-delay: 1.5s; width: 10px; height: 10px;"></div>
+        </div>
+        <div class="hero-content">
+            <h1>Israt Jahan</h1>
+            <p class="subtitle">AI Research Enthusiast</p>
+            <p class="description">Specializing in Deep Learning for Medical Image Analysis, Explainable AI, and Skin
+                Lesion Classification</p>
+            <div class="cta-buttons">
+                <a href="#research" class="btn btn-primary">View Research</a>
+                <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="profile-pic">
+                        <img src="1000038507.jpg" alt="Israt Jahan">
+                    </div>
+                </div>
+                <div class="about-text">
+                    <p>I am a dedicated Computer Science & Engineering student at Rajshahi University of Engineering and
+                        Technology (RUET) with a passion for advancing healthcare through artificial intelligence.
+                        Currently pursuing my Bachelor's degree with a CGPA of 3.60/4.00, I have focused my research
+                        efforts on developing innovative deep learning solutions for medical image analysis.</p>
+
+                    <p>My work primarily centers around skin lesion classification using explainable AI techniques,
+                        where I've achieved remarkable results with 99.49% accuracy in multi-class classification tasks.
+                        I believe in creating AI systems that are not only accurate but also interpretable and
+                        trustworthy for healthcare professionals.</p>
+
+                    <div class="research-interests">
+                        <h3>Research Interests</h3>
+                        <p>Deep Learning for Medical Image Analysis • Skin Lesion Classification • Explainable AI in
+                            Healthcare • Attention Mechanisms in CNNs • Ensemble Learning • Machine Learning in Clinical
+                            Decision Support Systems</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="research" class="section">
+        <div class="container">
+            <h2 class="section-title">Research Experience</h2>
+            <div class="research-grid">
+                <div class="research-card">
+                    <div class="research-meta">
+                        <span class="status-badge status-published">Published</span>
+                        <span>Aug 2023 – Apr 2024</span>
+                    </div>
+                    <h3>An Explainable Deep Learning Framework for Multi-Class Skin Lesion Classification</h3>
+                    <p><strong>Supervisor:</strong> S. M. Mahedy Hasan, Assistant Professor, RUET</p>
+                    <p><strong>Published at:</strong> 2024 IEEE PEEIACON</p>
+
+                    <ul>
+                        <li>Developed a customized DenseNet121-based deep learning model for skin lesion classification
+                            using the ISIC 2017 dataset</li>
+                        <li>Achieved <strong>99.49% accuracy</strong> in classifying seven types of skin lesions</li>
+                        <li>Mitigated severe class imbalance using targeted data augmentation techniques</li>
+                        <li>Integrated Grad-CAM for model explainability with heatmap-based visualization</li>
+                        <li>Research indexed in IEEE Xplore, ResearchGate, and Google Scholar</li>
+                    </ul>
+                </div>
+
+                <div class="research-card">
+                    <div class="research-meta">
+                        <span class="status-badge status-ongoing">Ongoing</span>
+                        <span>Nov 2024 – Present</span>
+                    </div>
+                    <h3>Skin Lesion Classification with Cascaded Attention Stacking Ensemble</h3>
+                    <p><strong>Supervisor:</strong> Barshon Sen, Assistant Professor, RUET</p>
+                    <p><strong>Thesis Project</strong></p>
+
+                    <ul>
+                        <li>Developing a cascaded attention stacking ensemble (CASE) model using ISIC 2018 dataset</li>
+                        <li>Integrating DenseNet and ResNet architectures with advanced attention mechanisms</li>
+                        <li>Implementing Channel, Soft, and Squeeze-Excite attention blocks for enhanced feature
+                            selection</li>
+                        <li>Evaluating four augmentation strategies with Trainset Augmentation (TA) selected for
+                            consistency</li>
+                        <li>Validating model performance on external datasets like HAM10000 for generalizability</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Computer Architecture using Verilog</h3>
+                    </div>
+                    <div class="project-body">
+                        <p>Designed and simulated a simplified 5-bit CPU architecture including ALU, register file,
+                            control unit, and memory modules using Logisim.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Verilog</span>
+                            <span class="tech-tag">Logisim</span>
+                            <span class="tech-tag">Computer Architecture</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Hospital Management System</h3>
+                    </div>
+                    <div class="project-body">
+                        <p>Built a comprehensive desktop-based hospital management system with secure login, CRUD
+                            operations, and intuitive GUI for managing patient records and medical data.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Java Swing</span>
+                            <span class="tech-tag">Oracle Database</span>
+                            <span class="tech-tag">NetBeans</span>
+                            <span class="tech-tag">GUI Design</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>OpenGL 3D Interactive Scene</h3>
+                    </div>
+                    <div class="project-body">
+                        <p>Developed a real-time 3D interactive scene with object transformations, lighting, shading,
+                            textures, and keyboard-based manipulation using OpenGL.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">OpenGL</span>
+                            <span class="tech-tag">FreeGLUT</span>
+                            <span class="tech-tag">C++</span>
+                            <span class="tech-tag">3D Graphics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section">
+        <div class="container">
+            <h2 class="section-title">Technical Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Programming Languages</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">Python</span>
+                        <span class="skill-item">C/C++</span>
+                        <span class="skill-item">Java</span>
+                        <span class="skill-item">PHP</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>AI/ML Frameworks</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">TensorFlow</span>
+                        <span class="skill-item">Keras</span>
+                        <span class="skill-item">Scikit-learn</span>
+                        <span class="skill-item">OpenCV</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Development Tools</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">Git</span>
+                        <span class="skill-item">Google Colab</span>
+                        <span class="skill-item">VS Code</span>
+                        <span class="skill-item">Kaggle</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Web Technologies</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">HTML/CSS</span>
+                        <span class="skill-item">JavaScript</span>
+                        <span class="skill-item">MySQL</span>
+                        <span class="skill-item">Database Design</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="section">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+            <div class="education-timeline">
+                <div class="education-item">
+                    <div class="education-content">
+                        <h3>Bachelor of Science: Computer Science & Engineering</h3>
+                        <h4>Rajshahi University of Engineering and Technology (RUET)</h4>
+                        <p><strong>CGPA:</strong> 3.60/4.00</p>
+                        <p>Focused on AI, Machine Learning, and Software Engineering with extensive research in medical
+                            image analysis and deep learning applications.</p>
+                    </div>
+                    <div class="education-date">2020-2025</div>
+                </div>
+
+                <div class="education-item">
+                    <div class="education-content">
+                        <h3>Higher Secondary School Certificate (HSC)</h3>
+                        <h4>Birshreshtha Noor Mohammad Public College, Dhaka</h4>
+                        <p><strong>GPA:</strong> 5.00/5.00</p>
+                        <p>Achieved perfect GPA with focus on Science subjects including Mathematics, Physics, and
+                            Chemistry.</p>
+                    </div>
+                    <div class="education-date">2019</div>
+                </div>
+
+                <div class="education-item">
+                    <div class="education-content">
+                        <h3>Secondary School Certificate (SSC)</h3>
+                        <h4>Kallyanpur Girls School & College, Dhaka</h4>
+                        <p><strong>GPA:</strong> 5.00/5.00</p>
+                        <p>Graduated with highest honors, demonstrating strong foundation in mathematics and sciences.
+                        </p>
+                    </div>
+                    <div class="education-date">2017</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <p>I'm always interested in discussing research opportunities, collaborations, and innovative projects
+                    in AI and healthcare. Feel free to reach out!</p>
+
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <h3>Email</h3>
+                        <p>isratjahankbr@gmail.com</p>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <h3>Phone</h3>
+                        <p>+8801312364166</p>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <h3>Location</h3>
+                        <p>Dhaka, Bangladesh</p>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="#" class="social-link" title="LinkedIn">💼</a>
+                    <a href="#" class="social-link" title="GitHub">💻</a>
+                    <a href="#" class="social-link" title="Kaggle">📊</a>
+                    <a href="#" class="social-link" title="ResearchGate">🔬</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Israt Jahan. All
